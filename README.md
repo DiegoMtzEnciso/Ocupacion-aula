@@ -40,3 +40,14 @@ La API debe permitir CORS desde el dominio donde se despliegue el sitio, y servi
 ## Estilos
 
 La interfaz replica el dashboard de Node-RED: el CSS está en `src/styles/` con las variables `--oc-*` y las clases `oc-*` originales (los fragmentos de referencia están en `referencia/extraido/`). El tema se guarda en `localStorage` con la clave `oc-theme`. La fuente Inter se empaqueta con `@fontsource/inter`.
+
+## Desplegar en StarDest
+
+El repositorio trae su propio `Dockerfile` (compila con Node 22 y sirve `dist/` con nginx en el puerto 80) y `nginx.conf`, así que StarDest lo construye tal cual.
+
+1. En StarDest: pega la URL del repositorio, elige rama `main` y un subdominio. Quedará en `https://<subdominio>.stardest.com`.
+2. Abre la página y configura la URL de la IA con el engranaje ⚙ (no hay variables de entorno personalizadas en StarDest todavía). Se guarda en el navegador.
+3. Para fijar una URL por defecto en la imagen: `docker build --build-arg VITE_API_URL=https://mi-api.ejemplo.com .`
+4. Redeploy automático: configura el webhook que muestra StarDest en GitHub.
+
+La API de IA debe responder por **HTTPS** y permitir CORS desde tu subdominio. Si no, el navegador la bloquea y verás "Sin conexión con la IA".
