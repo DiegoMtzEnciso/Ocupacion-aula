@@ -1,0 +1,46 @@
+/* Equivale al html/body y al .masonry-container del dashboard de Node-RED. */
+html,
+body {
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--oc-bg);
+  background-image: radial-gradient(1100px 480px at 12% -8%, var(--oc-glow1), transparent 70%), radial-gradient(900px 420px at 100% 0%, var(--oc-glow2), transparent 70%);
+  background-attachment: fixed;
+  color: var(--oc-text);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.oc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 16px 16px 32px;
+  box-sizing: border-box;
+}
+.oc-grid > .oc-h,
+.oc-grid > .oc-ai {
+  grid-column: 1 / -1;
+}
+.oc-grid * {
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.oc-grid canvas,
+.oc-grid svg {
+  max-width: 100%;
+}
+
+/* Altura del grupo de 6 filas del dashboard de Node-RED (6 × 48 px + 5 × 6 px). */
+.oc-grid > .oc-u {
+  min-height: 318px;
+}

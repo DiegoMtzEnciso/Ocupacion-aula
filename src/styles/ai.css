@@ -1,0 +1,11 @@
+/* Bloque de IA */
+.oc-ai { display:grid; grid-template-columns:1fr auto; gap:24px; align-items:center; padding:22px 26px; border-radius:16px; background:linear-gradient(135deg,var(--oc-ia-1),var(--oc-ia-2) 60%,transparent), var(--oc-surface); border:1px solid var(--oc-ia-bd); box-shadow:var(--oc-shadow); }
+.oc-ai-head { display:flex; align-items:center; gap:8px; font-size:11.5px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:#818cf8; margin-bottom:10px; }
+.oc-ai-head svg { width:16px; height:16px; stroke:#818cf8; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+.oc-ai-state { font-size:clamp(22px,3vw,32px); font-weight:700; letter-spacing:-.02em; line-height:1.15; color:var(--oc-text); word-break:break-word; }
+.oc-ai-sub { margin-top:6px; font-size:12.5px; color:var(--oc-muted); }
+.oc-gauge { position:relative; width:128px; height:128px; flex:none; }
+.oc-gauge svg { width:100%; height:100%; display:block; }
+.oc-g-bg { fill:none; stroke:var(--oc-gauge-bg); stroke-width:9; }
+.oc-g-fg { fill:none; stroke-width:9; stroke-linecap:round; transition:stroke-dashoffset .8s cubic-bezier(.22,1,.36,1); }
+.oc-gauge-val { position:absolute; inset:0; display:grid; place-items:center; font-size:26px; font-weight:700; letter-spacing:-.02em; color:var(--oc-text); font-variant-numeric:tabular-nums; }

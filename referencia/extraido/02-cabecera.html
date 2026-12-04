@@ -1,0 +1,75 @@
+<header class="oc-h">
+  <div class="oc-h-brand">
+    <div class="oc-logo"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+    <div class="oc-h-title">
+      <h1>Monitoreo de Ocupación · Aula 1</h1>
+      <p>IoT y Cómputo Cognitivo — UCOL</p>
+    </div>
+  </div>
+  <div class="oc-h-right">
+    <span class="oc-live"><i></i>MQTT · Live Telemetry</span>
+    <button type="button" class="oc-theme" ng-click="toggleTheme($event)" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema">
+      <span class="oc-theme-knob"></span>
+      <svg class="oc-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="oc-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <div class="oc-author"><div class="oc-avatar">DM</div><span>Diego Martinez</span></div>
+  </div>
+</header>
+<script>
+(function (scope) {
+  var W = window.__oc = window.__oc || { hist: {}, charts: {} };
+  var KEY = 'oc-theme', de = document.documentElement;
+  function tc(n) { return getComputedStyle(de).getPropertyValue(n).trim(); }
+  function saved() { var t = null; try { t = localStorage.getItem(KEY); } catch (e) { } return t === 'light' ? 'light' : 'dark'; }
+
+  W.recolor = function () {
+    var g = tc('--oc-grid'), t = tc('--oc-tick'), p = tc('--oc-point'), tb = tc('--oc-tip-bg'), tt = tc('--oc-tip-text');
+    Object.keys(W.charts).forEach(function (k) {
+      var ch = W.charts[k];
+      try {
+        var o = ch.options, ds = ch.data.datasets[0];
+        o.scales.xAxes[0].ticks.fontColor = t;
+        o.scales.yAxes[0].ticks.fontColor = t;
+        o.scales.yAxes[0].gridLines.color = g;
+        o.scales.yAxes[0].gridLines.zeroLineColor = g;
+        o.tooltips.backgroundColor = tb; o.tooltips.titleFontColor = tt; o.tooltips.bodyFontColor = tt;
+        ds.pointBorderColor = p; ds.pointHoverBorderColor = p;
+        ch.update(0);
+      } catch (e) { }
+    });
+  };
+
+  function apply(t) {
+    de.setAttribute('data-oc-theme', t);
+    try { localStorage.setItem(KEY, t); } catch (e) { }
+    W.recolor();
+  }
+  apply(saved());
+
+  scope.toggleTheme = function (ev) {
+    var next = de.getAttribute('data-oc-theme') === 'light' ? 'dark' : 'light';
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!document.startViewTransition || reduce) {
+      de.classList.add('oc-anim'); apply(next);
+      setTimeout(function () { de.classList.remove('oc-anim'); }, 500);
+      return;
+    }
+    var el = ev && (ev.currentTarget || ev.target);
+    var b = el && el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+    var x = b ? b.left + b.width / 2 : window.innerWidth / 2;
+    var y = b ? b.top + b.height / 2 : 0;
+    var r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    var vt = document.startViewTransition(function () { apply(next); });
+    vt.ready.then(function () {
+      var o = { duration: 800, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'both' };
+      de.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)'] },
+        Object.assign({ pseudoElement: '::view-transition-new(root)' }, o));
+      de.animate({ filter: ['blur(14px) saturate(1.5)', 'blur(0px) saturate(1)'] },
+        Object.assign({ pseudoElement: '::view-transition-new(root)' }, o));
+      de.animate({ filter: ['blur(0px) saturate(1)', 'blur(12px) saturate(1.3)'], opacity: [1, 0.55] },
+        Object.assign({ pseudoElement: '::view-transition-old(root)' }, o));
+    });
+  };
+})(scope);
+</script>

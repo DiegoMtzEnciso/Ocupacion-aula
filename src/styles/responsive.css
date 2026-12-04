@@ -1,0 +1,12 @@
+/* Responsive */
+@media (max-width:700px) {
+  .oc-grid { grid-template-columns:minmax(0,1fr); gap:10px; padding:10px 10px 24px; }
+  .oc-h { padding:12px 14px; }
+  .oc-h-right { width:100%; justify-content:space-between; gap:8px; }
+  .oc-live { font-size:10.5px; padding:5px 10px; }
+  .oc-u { padding:14px 14px 10px; }
+  .oc-u-val b { font-size:32px; }
+  .oc-ai { grid-template-columns:1fr; justify-items:start; padding:18px 16px; gap:14px; }
+  .oc-gauge { width:104px; height:104px; } .oc-gauge-val { font-size:22px; }
+}
+@media (prefers-reduced-motion:reduce) { .oc-theme-knob, .oc-g-fg { transition:none; } .oc-live i { animation:none; } }

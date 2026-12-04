@@ -1,0 +1,35 @@
+/* Variables --oc-*, tema claro/oscuro y transición circular (copiado de referencia/extraido/01) */
+:root, html[data-oc-theme="dark"] {
+  --oc-bg:#070b13; --oc-glow1:rgba(56,189,248,.10); --oc-glow2:rgba(129,140,248,.11);
+  --oc-surface:#10151f; --oc-surface-2:#192030; --oc-border:rgba(255,255,255,.07); --oc-border-2:rgba(255,255,255,.13);
+  --oc-text:#f8fafc; --oc-text-2:#cbd5e1; --oc-muted:#94a3b8; --oc-dim:#64748b;
+  --oc-shadow:0 1px 0 rgba(255,255,255,.035) inset, 0 12px 32px rgba(0,0,0,.38);
+  --oc-grid:rgba(255,255,255,.05); --oc-tick:#64748b; --oc-point:#ffffff; --oc-band:rgba(16,185,129,.09);
+  --oc-ok:#6ee7b7; --oc-ok-bg:rgba(16,185,129,.12); --oc-ok-bd:rgba(16,185,129,.30);
+  --oc-warn:#fcd34d; --oc-warn-bg:rgba(251,191,36,.12); --oc-warn-bd:rgba(251,191,36,.30);
+  --oc-down:#38bdf8; --oc-toolbar:rgba(7,11,19,.72);
+  --oc-ia-1:rgba(129,140,248,.16); --oc-ia-2:rgba(52,211,153,.07); --oc-ia-bd:rgba(129,140,248,.28);
+  --oc-gauge-bg:rgba(148,163,184,.16); --oc-tip-bg:#1e293b; --oc-tip-text:#f8fafc;
+  --oc-knob:#e2e8f0; --oc-track:rgba(255,255,255,.07); --oc-icon-on:#0f172a; --oc-icon-off:#64748b;
+  color-scheme:dark;
+}
+html[data-oc-theme="light"] {
+  --oc-bg:#edf0f6; --oc-glow1:rgba(56,189,248,.20); --oc-glow2:rgba(129,140,248,.16);
+  --oc-surface:#ffffff; --oc-surface-2:#f1f5f9; --oc-border:rgba(15,23,42,.08); --oc-border-2:rgba(15,23,42,.14);
+  --oc-text:#0f172a; --oc-text-2:#334155; --oc-muted:#64748b; --oc-dim:#94a3b8;
+  --oc-shadow:0 1px 2px rgba(15,23,42,.05), 0 10px 28px rgba(15,23,42,.07);
+  --oc-grid:rgba(15,23,42,.07); --oc-tick:#94a3b8; --oc-point:#ffffff; --oc-band:rgba(16,185,129,.11);
+  --oc-ok:#047857; --oc-ok-bg:rgba(16,185,129,.12); --oc-ok-bd:rgba(16,185,129,.32);
+  --oc-warn:#b45309; --oc-warn-bg:rgba(245,158,11,.14); --oc-warn-bd:rgba(245,158,11,.38);
+  --oc-down:#0284c7; --oc-toolbar:rgba(255,255,255,.78);
+  --oc-ia-1:rgba(129,140,248,.14); --oc-ia-2:rgba(52,211,153,.08); --oc-ia-bd:rgba(99,102,241,.25);
+  --oc-gauge-bg:rgba(100,116,139,.16); --oc-tip-bg:#0f172a; --oc-tip-text:#f8fafc;
+  --oc-knob:#ffffff; --oc-track:rgba(15,23,42,.08); --oc-icon-on:#f59e0b; --oc-icon-off:#94a3b8;
+  color-scheme:light;
+}
+
+/* Transicion circular con efecto cristal */
+::view-transition-old(root), ::view-transition-new(root) { animation:none; mix-blend-mode:normal; }
+::view-transition-old(root) { z-index:1; }
+::view-transition-new(root) { z-index:2147483646; }
+html.oc-anim, html.oc-anim * { transition:background-color .45s ease, color .45s ease, border-color .45s ease, fill .45s ease, stroke .45s ease !important; }

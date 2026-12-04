@@ -1,0 +1,15 @@
+<div class="oc-ai">
+  <div class="oc-ai-l">
+    <div class="oc-ai-head"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4L12 3zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>Predicción de Ocupación · IA</div>
+    <div class="oc-ai-state">{{msg.payload.estado || 'ESPERANDO MODELO DE IA'}}</div>
+    <div class="oc-ai-sub">Probabilidad de ocupación</div>
+  </div>
+  <div class="oc-gauge">
+    <svg viewBox="0 0 120 120">
+      <defs><linearGradient id="ocGaugeG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
+      <circle class="oc-g-bg" cx="60" cy="60" r="52"/>
+      <circle class="oc-g-fg" cx="60" cy="60" r="52" stroke="url(#ocGaugeG)" stroke-dasharray="326.7" ng-attr-stroke-dashoffset="{{ 326.7 * (1 - ((msg.payload.probabilidad || 0) / 100)) }}" transform="rotate(-90 60 60)"/>
+    </svg>
+    <div class="oc-gauge-val">{{msg.payload.probabilidad === undefined ? '--' : (msg.payload.probabilidad | number:0) + '%'}}</div>
+  </div>
+</div>

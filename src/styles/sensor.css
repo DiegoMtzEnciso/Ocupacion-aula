@@ -1,0 +1,19 @@
+/* Tarjetas de sensores */
+.oc-u { width:100%; height:100%; display:flex; flex-direction:column; padding:16px 18px 12px; border-radius:16px; background:var(--oc-surface); border:1px solid var(--oc-border); box-shadow:var(--oc-shadow); transition:border-color .25s ease, transform .25s ease; }
+.oc-u:hover { border-color:color-mix(in srgb, var(--c) 45%, var(--oc-border)); }
+.oc-u-head { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.oc-u-name { display:flex; align-items:center; gap:10px; font-size:11.5px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--oc-muted); }
+.oc-u-name svg { box-sizing:border-box; width:28px; height:28px; padding:6px; max-width:none; border-radius:9px; background:color-mix(in srgb, var(--c) 15%, transparent); stroke:var(--c); fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+.oc-u-pill { font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; white-space:nowrap; transition:all .3s ease; }
+.oc-u-pill.ok { color:var(--oc-ok); background:var(--oc-ok-bg); border:1px solid var(--oc-ok-bd); }
+.oc-u-pill.out { color:var(--oc-warn); background:var(--oc-warn-bg); border:1px solid var(--oc-warn-bd); }
+.oc-u-pill.na { color:var(--oc-dim); background:var(--oc-surface-2); border:1px solid var(--oc-border); }
+.oc-u-main { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-top:14px; }
+.oc-u-val { display:flex; align-items:baseline; gap:6px; }
+.oc-u-val b { font-size:36px; font-weight:700; line-height:1; letter-spacing:-.03em; color:var(--oc-text); font-variant-numeric:tabular-nums; }
+.oc-u-val em { font-style:normal; font-size:14px; font-weight:500; color:var(--oc-muted); }
+.oc-u-trend { font-size:12px; font-weight:600; color:var(--oc-dim); white-space:nowrap; }
+.oc-u-trend.up { color:var(--oc-warn); } .oc-u-trend.down { color:var(--oc-down); } .oc-u-trend.flat { color:var(--oc-dim); }
+.oc-u-hint { margin-top:4px; font-size:11.5px; font-weight:500; color:var(--oc-dim); }
+.oc-u-chart { position:relative; flex:1 1 auto; min-height:120px; margin-top:10px; }
+.oc-u-chart canvas { position:absolute; left:0; top:0; width:100%; height:100%; }

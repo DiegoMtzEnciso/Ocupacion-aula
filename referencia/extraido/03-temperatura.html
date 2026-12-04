@@ -1,0 +1,155 @@
+<div class="oc-u" style="--c:#38bdf8">
+  <div class="oc-u-head">
+    <span class="oc-u-name"><svg viewBox="0 0 24 24"><path d="M14 14.76V4a2 2 0 0 0-4 0v10.76a4 4 0 1 0 4 0z"/></svg>Temperatura</span>
+    <span class="oc-u-pill" ng-class="oc.state">{{oc.pill}}</span>
+  </div>
+  <div class="oc-u-main">
+    <div class="oc-u-val"><b>{{msg.payload.temperatura_c | number:1}}</b><em>°C</em></div>
+    <div class="oc-u-trend" ng-class="oc.tcls">{{oc.trend}}</div>
+  </div>
+  <div class="oc-u-hint">Confort: 20–25 °C</div>
+  <div class="oc-u-chart"><canvas id="oc-cv-temperatura"></canvas></div>
+</div>
+<script>
+(function (scope) {
+  var CFG = {"cid":"oc-cv-temperatura","key":"temperatura_c","color":"#38bdf8","lo":20,"hi":25,"ymin":15,"ymax":35,"thr":0.2,"dec":1,"unit":"°C","c35":"rgba(56,189,248,0.35)","c0":"rgba(56,189,248,0)"};
+  var W = window.__oc = window.__oc || { hist: {}, charts: {} };
+  var H = W.hist[CFG.cid] = W.hist[CFG.cid] || { v: [], t: [] };
+  var N = 30;
+  scope.oc = { pill: 'Sin datos', state: 'na', trend: 'Estable', tcls: 'flat' };
+
+  function tc(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+  function hhmm(d) { return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function cvOf(ch) { return ch.canvas || (ch.chart && ch.chart.canvas); }
+
+  W.cfg = W.cfg || {};
+  W.cfg[CFG.cid] = CFG;
+  if (!W.plugged) {
+    W.plugged = true;
+    Chart.pluginService.register({
+      beforeDraw: function (ch) {
+        var C = W.cfg[(cvOf(ch) || {}).id];
+        if (!C) return;
+        var y = ch.scales['y-axis-0'], a = ch.chartArea, c = ch.ctx || ch.chart.ctx;
+        if (!y || !a) return;
+        var top = y.getPixelForValue(Math.min(C.hi, C.ymax));
+        var bot = y.getPixelForValue(Math.max(C.lo, C.ymin));
+        c.save();
+        c.fillStyle = tc('--oc-band') || 'rgba(16, 185, 129, 0.08)';
+        c.fillRect(a.left, top, a.right - a.left, bot - top);
+        c.restore();
+      },
+      beforeDatasetsDraw: function (ch) {
+        var C = W.cfg[(cvOf(ch) || {}).id];
+        if (!C) return;
+        var a = ch.chartArea, meta = ch.getDatasetMeta(0);
+        if (!a || !meta || !meta.dataset) return;
+        var g = (ch.ctx || ch.chart.ctx).createLinearGradient(0, a.top, 0, a.bottom);
+        g.addColorStop(0, C.c35);
+        g.addColorStop(1, C.c0);
+        meta.dataset._model.backgroundColor = g;
+      }
+    });
+  }
+
+  function make(cv) {
+    var tick = tc('--oc-tick') || '#64748b', grid = tc('--oc-grid') || 'rgba(255,255,255,0.05)', pt = tc('--oc-point') || '#fff';
+    var tip = tc('--oc-tip-bg') || '#1e293b', tipT = tc('--oc-tip-text') || '#f8fafc';
+    return new Chart(cv.getContext('2d'), {
+      type: 'line',
+      data: {
+        labels: H.t.slice(),
+        datasets: [{
+          data: H.v.slice(),
+          borderColor: CFG.color,
+          borderWidth: 2.5,
+          lineTension: 0.4,
+          fill: true,
+          backgroundColor: 'rgba(0,0,0,0)',
+          pointRadius: 0,
+          pointHoverRadius: 4,
+          pointBackgroundColor: CFG.color,
+          pointBorderColor: pt,
+          pointBorderWidth: 2,
+          pointHoverBackgroundColor: CFG.color,
+          pointHoverBorderColor: pt,
+          pointHoverBorderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 300 },
+        legend: { display: false },
+        hover: { mode: 'index', intersect: false },
+        tooltips: {
+          enabled: true, mode: 'index', intersect: false, displayColors: false,
+          backgroundColor: tip, titleFontColor: tipT, bodyFontColor: tipT,
+          titleFontSize: 11, bodyFontSize: 12, cornerRadius: 8, xPadding: 10, yPadding: 8,
+          callbacks: { label: function (it) { return Number(it.yLabel).toFixed(CFG.dec) + ' ' + CFG.unit; } }
+        },
+        layout: { padding: { top: 6, right: 8, left: 0, bottom: 0 } },
+        scales: {
+          xAxes: [{
+            gridLines: { display: false, drawBorder: false },
+            ticks: { fontColor: tick, fontSize: 10, maxRotation: 0, autoSkip: true, maxTicksLimit: 5, padding: 6 }
+          }],
+          yAxes: [{
+            gridLines: { color: grid, zeroLineColor: grid, drawBorder: false },
+            ticks: { min: CFG.ymin, max: CFG.ymax, maxTicksLimit: 4, fontColor: tick, fontSize: 10, padding: 8 }
+          }]
+        }
+      }
+    });
+  }
+
+  function ensure() {
+    var cv = document.getElementById(CFG.cid);
+    if (!cv) return null;
+    var ex = W.charts[CFG.cid];
+    if (ex && cvOf(ex) === cv) return ex;
+    if (ex) { try { ex.destroy(); } catch (e) { } }
+    W.charts[CFG.cid] = make(cv);
+    return W.charts[CFG.cid];
+  }
+
+  function refresh() {
+    var ch = ensure();
+    if (!ch) return false;
+    var ds = ch.data.datasets[0], last = H.v.length - 1;
+    ch.data.labels = H.t.slice();
+    ds.data = H.v.slice();
+    ds.pointRadius = H.v.map(function (_, i) { return i === last ? 5 : 0; });
+    ch.update();
+    return true;
+  }
+
+  function draw(n) {
+    if (!refresh() && n < 30) setTimeout(function () { draw(n + 1); }, 100);
+  }
+
+  scope.$watch('msg', function (msg) {
+    if (!msg || !msg.payload) return;
+    var raw = msg.payload[CFG.key], v = Number(raw);
+    if (raw === undefined || raw === null || raw === '' || !isFinite(v)) return;
+
+    var prev = H.v.slice(-3);
+    H.v.push(v); H.t.push(hhmm(new Date()));
+    if (H.v.length > N) { H.v.shift(); H.t.shift(); }
+
+    var ok = v >= CFG.lo && v <= CFG.hi;
+    scope.oc.pill = ok ? 'Óptimo' : 'Alerta';
+    scope.oc.state = ok ? 'ok' : 'out';
+
+    var base = prev.length ? prev.reduce(function (s, x) { return s + x; }, 0) / prev.length : v;
+    var d = v - base;
+    if (d > CFG.thr) { scope.oc.trend = '↑ Subiendo'; scope.oc.tcls = 'up'; }
+    else if (d < -CFG.thr) { scope.oc.trend = '↓ Bajando'; scope.oc.tcls = 'down'; }
+    else { scope.oc.trend = '→ Estable'; scope.oc.tcls = 'flat'; }
+
+    draw(0);
+  });
+
+  if (H.v.length) draw(0);
+})(scope);
+</script>
