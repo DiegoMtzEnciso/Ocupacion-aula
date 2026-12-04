@@ -2,12 +2,13 @@ import type { Resultado } from '../types'
 
 interface Props {
   resultado: Resultado
-  sinApi: boolean
+  /** Texto de ayuda (sin URL, contenido mixto, URL guardada caída...). */
+  aviso: string | null
 }
 
 const CLASE_ESTADO = { esperando: 'wait', ok: '', rango: 'err', error: 'err' } as const
 
-export function AiGauge({ resultado, sinApi }: Props) {
+export function AiGauge({ resultado, aviso }: Props) {
   const { estado, etiqueta, porcentaje } = resultado
   const pct = porcentaje ?? 0
   const texto = porcentaje === null ? '--' : `${porcentaje}%`
@@ -23,7 +24,7 @@ export function AiGauge({ resultado, sinApi }: Props) {
         </div>
         <div className={`oc-ai-state ${CLASE_ESTADO[estado]}`} aria-live="polite">{etiqueta}</div>
         <div className="oc-ai-sub">Probabilidad de ocupación</div>
-        {sinApi && <div className="oc-ai-sub">Configura la URL de la IA con el engranaje de la cabecera.</div>}
+        {aviso && <div className="oc-ai-sub oc-ai-warn" role="alert">{aviso}</div>}
       </div>
       <div className="oc-gauge">
         <svg

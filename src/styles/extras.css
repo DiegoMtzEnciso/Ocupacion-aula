@@ -112,3 +112,8 @@ html[data-oc-theme='light'] {
   color: #fff;
   cursor: pointer;
 }
+
+.oc-ai-warn {
+  color: var(--oc-warn);
+  max-width: 62ch;
+}

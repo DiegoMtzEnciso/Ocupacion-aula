@@ -13,17 +13,15 @@ npm run build      # genera dist/
 npm run preview    # sirve dist/ localmente
 ```
 
-## Variables de entorno
+## URL de la IA (tres fuentes, de mayor a menor prioridad)
 
-| Variable | Uso |
-| --- | --- |
-| `VITE_API_URL` | URL base de la API de IA (sin `/predecir`). Copia `.env.example` a `.env`. |
+1. **Engranaje ⚙** del encabezado: se guarda en el `localStorage` de ese navegador. Guardar vacío la borra.
+2. **`public/config.json`**: `{"apiUrl": "https://..."}`. Se carga al abrir la página (`fetch("/config.json", { cache: "no-store" })`) y vale para **todos** los visitantes. Se edita sin tocar el código: cambia el archivo y vuelve a desplegar los archivos estáticos (en StarDest, un `git push`). Si no existe o está mal, se ignora. `public/config.example.json` es la plantilla.
+3. **`VITE_API_URL`** (variable de entorno, se lee **al compilar**; copia `.env.example` a `.env`).
 
-Se lee **al compilar**: si la cambias, vuelve a ejecutar `npm run build`.
+En las tres se quitan los `/` finales y un `/predecir` sobrante. Si no hay URL en ninguna, la tarjeta de IA lo avisa. Si la URL guardada con el engranaje falla, el aviso sugiere revisarla (un túnel de Colab cambia de dirección al reiniciarse).
 
-## Actualizar la URL de la IA
-
-Sin recompilar: engranaje ⚙ del encabezado → pegar la URL → Guardar. Se guarda en `localStorage` del navegador y tiene prioridad sobre `VITE_API_URL`. Se quitan `/` finales y un `/predecir` sobrante. Guardar vacío vuelve a la variable de entorno.
+> `config.json` es público: no pongas secretos. La URL de un túnel temporal de Cloudflare deja de servir cuando se apaga el túnel; actualízala aquí cuando cambie.
 
 La API debe permitir CORS desde el dominio donde se despliegue el sitio, y servirse por HTTPS si el sitio va por HTTPS.
 
